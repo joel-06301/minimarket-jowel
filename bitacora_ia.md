@@ -1,43 +1,69 @@
-# Bitácora de Uso de IA
+# Bitácora de uso de IA
 
-## Entradas de interacción
+Proyecto: Minimarket San José
+Estudiante: Joel
+Funcionalidad: HU-02 Alerta de bajo stock
+Asistente usado: Gemini (Chat)
 
-### Entrada 1 - Definición del contrato
-- **Fecha:** 07/11/2026
-- **Prompt / Sugerencia:** "Ayúdame a redactar el contrato de la función para la historia HU-02 Alerta de bajo stock."
-- **Decisión:** Aceptada.
-- **Razón:** La definición incluye los tipos de datos exactos, ejemplos claros y cubre los casos límite requeridos en la rúbrica.
-- **Verificación:** Revisión manual contra el documento de requerimientos y la rúbrica de la Semana 5.
+## Entradas
 
-### Entrada 2 - Generación de casos de prueba
-- **Fecha:** 07/11/2026
-- **Prompt / Sugerencia:** "Genera 5 pruebas automatizadas en pytest para probar la función obtener_alertas_bajo_stock."
-- **Decisión:** Ajustada.
-- **Razón:** La sugerencia inicial de la IA incluía la verificación de valores iguales al umbral dentro de la alerta; lo ajusté para que valores iguales NO generen alerta.
-- **Verificación:** Ejecución de `pytest` en la terminal observando la prueba fallar intencionalmente (pruebas en rojo).
+### Entrada 1
 
-### Entrada 3 - Implementación base de la función
-- **Fecha:** 07/11/2026
-- **Prompt / Sugerencia:** "Implementa la función obtener_alertas_bajo_stock basada en el contrato y las pruebas escritas."
-- **Decisión:** Aceptada.
-- **Razón:** El código escrito cumple directamente con lo esperado y pasa todas las pruebas automatizadas.
-- **Verificación:** Ejecución de `pytest` mostrando los 5 tests pasados en verde.
+- **Fecha:** 2026-11-07
+- **Prompt o sugerencia:** Definir el contrato de la función obtener_alertas_bajo_stock en el README.md con especificación de casos límite.
+- **Decisión:** Aceptada
+- **Por qué:** Permitió establecer claramente la firma de la función, tipos de datos y los 3 ejemplos requeridos por la rúbrica.
+- **Verificación:** Se validó que el README.md incluyera supuestos como lista vacía y valores negativos.
+- **Commit relacionado:** 1092348 - Pruebas de productos por pedir (en rojo)
 
-### Entrada 4 - Refactorización de la función
-- **Fecha:** 07/11/2026
-- **Prompt / Sugerencia:** "Refactoriza la función para hacerla más ejecutable mediante List Comprehension."
-- **Decisión:** Aceptada.
-- **Razón:** Simplifica la lectura del código sin romper ninguna de las reglas existentes.
-- **Verificación:** Re-ejecución del comando `pytest` confirmando que todas las pruebas se mantienen en verde.
+### Entrada 2
 
-### Entrada 5 - Propuesta de agregar notificación por correo
-- **Fecha:** 07/11/2026
-- **Prompt / Sugerencia:** "Agrega un envío de correo electrónico automático cuando un producto esté con bajo stock."
-- **Decisión:** Rechazada.
-- **Razón:** Añade complejidad innecesaria y se sale del alcance acordado para el taller de la Semana 5.
-- **Verificación:** Inspección del alcance definido en la HU-02.
+- **Fecha:** 2026-11-07
+- **Prompt o sugerencia:** Generar un conjunto inicial de 5 pruebas unitarias con pytest (casos normales, límites y de error).
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Las pruebas propuestas eran buenas, pero se ajustaron las estructuras de los diccionarios para alinearlos a los nombres de claves exactos (`stock_actual` y `umbral_minimo`).
+- **Verificación:** Ejecución de `python -m pytest` que resultó en 5 pruebas fallidas (`FFFFF`), confirmando el ciclo TDD en rojo.
+- **Commit relacionado:** 1092348 - Pruebas de productos por pedir (en rojo)
 
----
+### Entrada 3
 
-## Reflexión Final
-El uso del asistente de IA me permitió acelerar sustancialmente la estructuración de la documentación y los casos de prueba automatizados. Las pruebas escritas antes del código previnieron errores de interpretación sobre qué sucede cuando el stock es exactamente igual al umbral configurado. Para una próxima entrega, mantendré una delimitación estricta desde los prompts iniciales para evitar sugerencias fuera de alcance.
+- **Fecha:** 2026-11-07
+- **Prompt o sugerencia:** Sugerir una biblioteca externa (pandas) para filtrar la lista de diccionarios del inventario.
+- **Decisión:** Rechazada
+- **Por qué:** Agregaba dependencias innecesarias para una función sencilla de filtrado; se prefirió usar la librería estándar de Python.
+- **Verificación:** Se decidió implementar un bucle for tradicional y posteriormente list comprehension.
+- **Commit relacionado:** 6f4dcca - Implementación de alertas de bajo stock (en verde)
+
+### Entrada 4
+
+- **Fecha:** 2026-11-07
+- **Prompt o sugerencia:** Implementación de la función usando bucle tradicional e instrucción raise ValueError para stock o umbral negativo.
+- **Decisión:** Aceptada
+- **Por qué:** Cumplía con la lógica de negocio requerida y manejaba correctamente las excepciones exigidas en los criterios de aceptación.
+- **Verificación:** Ejecución de `python -m pytest` pasando satisfactoriamente (5 passed).
+- **Commit relacionado:** 6f4dcca - Implementación de alertas de bajo stock (en verde)
+
+### Entrada 5
+
+- **Fecha:** 2026-11-07
+- **Prompt o sugerencia:** Refactorizar el filtrado de productos utilizando list comprehension y any().
+- **Decisión:** Aceptada
+- **Por qué:** Simplificó el código reduciendo líneas sin alterar el comportamiento ni romper las pruebas existentes.
+- **Verificación:** Re-ejecución de `python -m pytest` manteniendo el estado verde (5 passed).
+- **Commit relacionado:** Refactor: simplificación con list comprehension y validación de stock
+
+## Resumen
+
+| Decisión | Cantidad |
+|---|---|
+| Aceptadas | 3 |
+| Aceptadas con cambios | 1 |
+| Rechazadas | 1 |
+
+## Errores que atraparon las pruebas
+
+Durante la fase en rojo, la prueba `test_stock_negativo_lanza_excepcion` falló inicialmente porque la función solo retornaba `pass` (retorno implícito de `None`), lo que causó un `TypeError: object of type 'NoneType' has no len()` en las demás pruebas y falló en lanzar la excepción esperada. Esto confirmó que las pruebas eran capaces de detectar cuando la lógica de validación de entradas no estaba implementada.
+
+## Reflexión final (5 a 8 líneas)
+
+El asistente de IA fue una herramienta fundamental para agilizar la estructuración de la documentación y los casos de prueba iniciales de la HU-02. Las pruebas automatizadas permitieron atrapar inconsistencias de retorno y asegurar que la validación de valores negativos funcionara correctamente antes de dar por terminada la función. La refactorización final demostró cómo la IA ayuda a escribir código más limpio y legible sin arriesgar la estabilidad del software. En futuras funcionalidades, definiré desde el primer momento las estructuras de datos fijas antes de solicitar la generación de pruebas para evitar ajustes manuales en los nombres de las claves.
