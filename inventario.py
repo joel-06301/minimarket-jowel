@@ -1,8 +1,5 @@
-def obtener_alertas_bajo_stock(productos):
-    alertas = []
-    for prod in productos:
-        if prod["stock_actual"] < 0 or prod["umbral_minimo"] < 0:
-            raise ValueError("El stock y el umbral deben ser números no negativos.")
-        if prod["stock_actual"] < prod["umbral_minimo"]:
-            alertas.append(prod)
-    return alertas
+def obtener_alertas_bajo_stock(productos: list[dict]) -> list[dict]:
+    if any(p["stock_actual"] < 0 or p["umbral_minimo"] < 0 for p in productos):
+        raise ValueError("El stock y el umbral deben ser números no negativos.")
+
+    return [p for p in productos if p["stock_actual"] < p["umbral_minimo"]]
