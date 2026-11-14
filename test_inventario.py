@@ -34,3 +34,15 @@ def test_stock_negativo_lanza_excepcion():
     productos = [{"nombre": "Aceite", "stock_actual": -2, "umbral_minimo": 5}]
     with pytest.raises(ValueError):
         obtener_alertas_bajo_stock(productos)
+
+# --- PRUEBAS DE ROBUSTEZ / ABUSO (SEMANA 6) ---
+def test_producto_sin_claves_requeridas_lanza_key_error():
+    productos = [{"nombre": "Panela"}]
+    with pytest.raises(KeyError):
+        obtener_alertas_bajo_stock(productos)
+
+
+def test_stock_no_numerico_lanza_type_error():
+    productos = [{"nombre": "Harina", "stock_actual": "cinco", "umbral_minimo": 10}]
+    with pytest.raises(TypeError):
+        obtener_alertas_bajo_stock(productos)
