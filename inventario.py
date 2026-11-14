@@ -21,7 +21,9 @@ def obtener_alertas_bajo_stock(productos: list[dict]) -> list[dict]:
     alertas: list[dict] = []
     for producto in productos:
         if "stock_actual" not in producto or "umbral_minimo" not in producto:
-            raise KeyError("Cada producto debe incluir 'stock_actual' y 'umbral_minimo'.")
+            raise KeyError(
+                "Cada producto debe incluir 'stock_actual' y 'umbral_minimo'."
+            )
 
         stock = producto["stock_actual"]
         umbral = producto["umbral_minimo"]
