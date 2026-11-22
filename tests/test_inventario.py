@@ -7,7 +7,7 @@ from inventario import (
 )
 
 
-# --- FIXTURE CON DATOS SINTÉTICOS LOCALES Y CASOS DIFÍCILES (PASO 6) ---
+# --- FIXTURE CON DATOS SINTÉTICOS LOCALES Y CASOS DIFÍCILES ---
 @pytest.fixture
 def catalogo_minimarket_neiva() -> list[dict]:
     """Provee productos sintéticos del contexto local con caracteres especiales."""
@@ -55,14 +55,16 @@ def test_alertas_con_fixture_sintetico(catalogo_minimarket_neiva):
     ("stock", "umbral", "espera_alerta"),
     [
         (0, 1, True),  # Límite inferior: stock en cero
-        (4, 5, True),  # Borde superior de partición alerta: stock = umbral - 1
-        (5, 5, False),  # Borde inferior de partición normal: stock == umbral
+        (4, 5, True),  # Borde superior alerta: stock = umbral - 1
+        (5, 5, False),  # Borde inferior normal: stock == umbral
         (6, 5, False),  # Partición normal: stock = umbral + 1
         (0, 0, False),  # Límite ambos en cero: 0 no es menor que 0
     ],
 )
 def test_alertas_valores_limite(stock, umbral, espera_alerta):
-    productos = [{"nombre": "Producto Prueba", "stock_actual": stock, "umbral_minimo": umbral}]
+    productos = [
+        {"nombre": "Producto Prueba", "stock_actual": stock, "umbral_minimo": umbral}
+    ]
     resultado = obtener_alertas_bajo_stock(productos)
     assert (len(resultado) == 1) is espera_alerta
 
@@ -72,10 +74,10 @@ def test_alertas_valores_limite(stock, umbral, espera_alerta):
     [
         ("no_es_lista", TypeError),  # Partición inválida: tipo no lista
         ([{"nombre": "Sal"}], KeyError),  # Partición inválida: faltan claves
-        ([{"nombre": "Sal", "stock_actual": "5", "umbral_minimo": 10}], TypeError),  # String
-        ([{"nombre": "Sal", "stock_actual": True, "umbral_minimo": 10}], TypeError),  # Booleano
-        ([{"nombre": "Sal", "stock_actual": -1, "umbral_minimo": 5}], ValueError),  # Stock < 0
-        ([{"nombre": "Sal", "stock_actual": 5, "umbral_minimo": -1}], ValueError),  # Umbral < 0
+        ([{"stock_actual": "5", "umbral_minimo": 10}], TypeError),  # Stock str
+        ([{"stock_actual": True, "umbral_minimo": 10}], TypeError),  # Stock bool
+        ([{"stock_actual": -1, "umbral_minimo": 5}], ValueError),  # Stock < 0
+        ([{"stock_actual": 5, "umbral_minimo": -1}], ValueError),  # Umbral < 0
     ],
 )
 def test_alertas_particiones_invalidas(entrada, error_esperado):
@@ -87,20 +89,22 @@ def test_alertas_particiones_invalidas(entrada, error_esperado):
 @pytest.mark.parametrize(
     ("precio", "cantidad", "proximo_vencer", "es_frecuente", "total_esperado"),
     [
-        (1000.0, 12, True, True, 8400.0),  # R1: Próximo a vencer + mayor + frecuente -> 30%
-        (1000.0, 10, True, False, 7000.0),  # R2: Próximo a vencer + mayor (borde 10) -> 30%
-        (1000.0, 5, True, True, 3500.0),  # R3: Próximo a vencer + frecuente -> 30%
-        (1000.0, 1, True, False, 700.0),  # R4: Solo próximo a vencer (borde cant 1) -> 30%
+        (1000.0, 12, True, True, 8400.0),  # R1: Vence + mayor + frecuente -> 30%
+        (1000.0, 10, True, False, 7000.0),  # R2: Vence + mayor (borde 10) -> 30%
+        (1000.0, 5, True, True, 3500.0),  # R3: Vence + frecuente -> 30%
+        (1000.0, 1, True, False, 700.0),  # R4: Solo vence (borde cant 1) -> 30%
         (2000.0, 10, False, True, 17000.0),  # R5: Mayor (borde 10) Y frecuente -> 15%
         (2000.0, 10, False, False, 19000.0),  # R6: Solo mayor (borde 10) -> 5%
-        (2000.0, 9, False, True, 17100.0),  # R7: Solo frecuente (borde cant 9 < 10) -> 5%
-        (2000.0, 9, False, False, 19000.0),  # R8: Ninguna condición (borde cant 9) -> 0%
+        (2000.0, 9, False, True, 17100.0),  # R7: Solo frecuente (borde 9) -> 5%
+        (2000.0, 9, False, False, 18000.0),  # R8: Ninguna condición (borde 9) -> 0%
     ],
 )
 def test_descuento_tabla_decision(
     precio, cantidad, proximo_vencer, es_frecuente, total_esperado
 ):
-    total = calcular_precio_con_descuento(precio, cantidad, proximo_vencer, es_frecuente)
+    total = calcular_precio_con_descuento(
+        precio, cantidad, proximo_vencer, es_frecuente
+    )
     assert total == pytest.approx(total_esperado)
 
 

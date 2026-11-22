@@ -2,7 +2,7 @@
 
 Proyecto: Minimarket San José
 Estudiante: Joel Nicolás Rivera
-Funcionalidad: HU-02 Alerta de bajo stock (Incremento revisado y seguridad)
+Funcionalidad: HU-02 Alerta de bajo stock, HU-03 Descuentos y HU-04 Código de barras (Suite de pruebas Semana 7)
 Asistente usado: Gemini (Chat)
 
 ## Entradas
@@ -79,18 +79,45 @@ Asistente usado: Gemini (Chat)
 - **Verificación:** Revisión completa contra los 7 criterios de la rúbrica de evaluación de la Semana 6.
 - **Commit relacionado:** Documentación Semana 6: informe de seguridad, README y bitácora actualizada
 
+### Entrada 9 (Semana 7 - Diseño de casos y tablas de decisión)
+
+- **Fecha:** 2026-11-22
+- **Prompt o sugerencia:** Diseñar tablas de casos de prueba con particiones de equivalencia, valores límite y tabla de decisión para las 3 funciones de `inventario.py`.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** La IA estructuró correctamente los bordes EAN-8/EAN-13 y las 8 combinaciones de descuento, pero inicialmente asumió que los descuentos eran acumulables y calculó mal el esperado de la fila R8 (`19000.0` en lugar de `18000.0`).
+- **Verificación:** Se contrastó cada fila contra el oráculo de negocio en `registro_pruebas.md` antes de aprobar las pruebas.
+- **Commit relacionado:** Semana 7: suite parametrizada en tests/, registro_pruebas.md y bitácora
+
+### Entrada 10 (Semana 7 - Generación y revisión de suite pytest)
+
+- **Fecha:** 2026-11-22
+- **Prompt o sugerencia:** Generar suite de pruebas parametrizadas con `@pytest.mark.parametrize`, `pytest.approx` y `pytest.raises` en `tests/test_inventario.py`.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Se descartó una prueba redundante de longitud 10 en códigos de barras, se corrigió el esperado de R8 a `18000.0` y se añadió el caso límite con valores booleanos (`True`/`False`) en `stock_actual`.
+- **Verificación:** Ejecución de `python -m pytest -v` pasando las 35 pruebas en verde y verificación de 3 mutaciones intencionales en `inventario.py`.
+- **Commit relacionado:** Semana 7: suite parametrizada en tests/, registro_pruebas.md y bitácora
+
+### Entrada 11 (Semana 7 - Datos sintéticos y fixture)
+
+- **Fecha:** 2026-11-22
+- **Prompt o sugerencia:** Generar datos sintéticos locales para el fixture `catalogo_minimarket_neiva` sin datos de personas reales.
+- **Decisión:** Aceptada
+- **Por qué:** Permitió probar caracteres especiales (`ñ`, tildes, apóstrofo `'`), cadenas vacías y stock en cero con productos típicos del Huila y teléfonos ficticios.
+- **Verificación:** Revisión manual de privacidad y ejecución limpia con `python -m ruff check .` y `python -m pytest -v`.
+- **Commit relacionado:** Semana 7: suite parametrizada en tests/, registro_pruebas.md y bitácora
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
-| Aceptadas | 4 |
-| Aceptadas con cambios | 3 |
+| Aceptadas | 5 |
+| Aceptadas con cambios | 5 |
 | Rechazadas | 1 |
 
 ## Errores que atraparon las pruebas
 
-Durante la fase en rojo (Semana 5), la prueba `test_stock_negativo_lanza_excepcion` falló inicialmente porque la función solo retornaba `pass` (retorno implícito de `None`), lo que causó un `TypeError: object of type 'NoneType' has no len()` en las demás pruebas y falló en lanzar la excepción esperada. En la Semana 6, el linter `ruff` detectó una línea de 90 caracteres (`E501`) en la validación de claves, la cual fue dividida para respetar el estándar de 88 caracteres.
+Durante la fase en rojo (Semana 5), la prueba `test_stock_negativo_lanza_excepcion` falló inicialmente porque la función solo retornaba `pass` (retorno implícito de `None`). En la Semana 6, `ruff` detectó una línea de 90 caracteres (`E501`). En la Semana 7, ejecutar la suite reveló que el valor esperado de la fila R8 en la tabla de decisión tenía un error manual (`19000.0` en lugar de `18000.0` para `2000.0 * 9` sin descuento), y las 3 mutaciones introducidas en `inventario.py` (`<=` en bordes, porcentaje `0.10` en lugar de `0.15`, y omisión de ceros en códigos de barras) fueron atrapadas inmediatamente por las pruebas.
 
 ## Reflexión final (5 a 8 líneas)
 
-El asistente de IA fue una herramienta fundamental tanto para estructurar los casos de prueba iniciales como para realizar una segunda auditoría de seguridad sobre el código ya funcional. Contrastar los hallazgos de la IA permitió distinguir vulnerabilidades reales (falta de validación de tipos y claves en diccionarios) de falsos positivos (uso de `assert` en pytest o `ValueError` controlado). Asimismo, combinar pruebas automatizadas con el análisis estático de `ruff` garantizó que las correcciones de seguridad no rompieran el comportamiento previo. En futuras iteraciones, implementaré validaciones de esquema y configuración de linter desde el inicio del repositorio.
+El asistente de IA agilizó la creación de tablas de decisión, pruebas parametrizadas con `@pytest.mark.parametrize` y datos sintéticos locales en un `fixture`. Sin embargo, revisar cada prueba contra el oráculo de negocio permitió detectar y corregir un error en el valor esperado de la fila R8 (`18000.0`) y descartar reglas inventadas sobre descuentos acumulables. Asimismo, introducir mutaciones deliberadas en `inventario.py` demostró que la suite es capaz de atrapar fallos reales en los bordes y condiciones combinadas. En futuros desarrollos, seguiré definiendo primero la regla de negocio y los valores límite antes de generar el código de pruebas con IA.
