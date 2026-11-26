@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimarket San José — Inventario y Caja</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/static/logo.png" alt="Logo Minimarket San José" class="logo-brand" />
+        <div>
+          <h1>Minimarket San José</h1>
+          <p>Control de inventario y punto de venta · Neiva, Huila</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="status-badge">Caja abierta</span>
+        <span id="fechaActual" class="fecha-texto"></span>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Productos registrados</div>
+          <div class="kpi-sub">Total en catálogo</div>
+        </div>
+        <span id="kpiTotal" class="kpi-val kpi-blue">0</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Por pedir a proveedor</div>
+          <div class="kpi-sub">Debajo del mínimo</div>
+        </div>
+        <span id="kpiAlertas" class="kpi-val kpi-red">0</span>
+      </div>
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-title">Con stock suficiente</div>
+          <div class="kpi-sub">Disponibles en tienda</div>
+        </div>
+        <span id="kpiSaludables" class="kpi-val kpi-green">0</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Inventario actual</h2>
+            <span class="sub-nota">Clic en el producto para editar · − / + ajusta stock</span>
+          </div>
+          <div class="toolbar">
+            <input
+              type="text"
+              id="buscadorNombre"
+              placeholder="Filtrar producto por nombre..."
+            />
+            <button type="button" id="btnSoloAlertas" class="btn-filter">
+              Solo bajo stock (0)
+            </button>
+          </div>
+          <table id="tablaInventario">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Stock</th>
+                <th>Mínimo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTabla"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Agregar o actualizar producto</h2>
+          </div>
+          <form id="formProducto">
+            <label for="prodNombre">Nombre del producto</label>
+            <input type="text" id="prodNombre" placeholder="Ej: Panela 500g" required />
+            <label for="prodStock">Cantidad actual</label>
+            <input type="number" id="prodStock" min="0" value="5" required />
+            <label for="prodUmbral">Stock mínimo permitido</label>
+            <input type="number" id="prodUmbral" min="0" value="10" required />
+            <button type="submit">Guardar producto</button>
+          </form>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Cálculo de venta y descuentos</h2>
+          </div>
+          <form id="formDescuento">
+            <label for="descPrecio">Precio unitario ($ COP)</label>
+            <input type="number" id="descPrecio" step="any" min="0.01" value="10000" required />
+            <label for="descCantidad">Cantidad</label>
+            <input type="number" id="descCantidad" min="1" value="10" required />
+            <div class="checks">
+              <label class="check-pill">
+                <input type="checkbox" id="descVencer" /> Próximo a vencer (30%)
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" id="descFrecuente" /> Cliente frecuente
+              </label>
+            </div>
+            <button type="submit">Calcular total</button>
+          </form>
+          <div id="boxDescuento" class="result-box oculto"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Verificación de código de barras</h2>
+            <span id="contadorDigitos" class="sub-nota">0 dígitos</span>
+          </div>
+          <form id="formCodigo">
+            <label for="inputCodigo">Código EAN-8 o EAN-13</label>
+            <input type="text" id="inputCodigo" placeholder="Ej: 7701234567890" required />
+            <div class="quick-chips">
+              <button type="button" class="chip" data-code="7701234567890">Ej. EAN-13</button>
+              <button type="button" class="chip" data-code="12345678">Ej. EAN-8</button>
+              <button type="button" class="chip" data-code="00000000">Ej. Inválido</button>
+            </div>
+            <button type="submit">Verificar código</button>
+          </form>
+          <div id="boxCodigo" class="result-box oculto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotificacion" class="toast oculto"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
