@@ -1,0 +1,22 @@
+[
+  {
+    "nombre": "Arroz Diana 1kg",
+    "stock_actual": 4,
+    "umbral_minimo": 10
+  },
+  {
+    "nombre": "Panela Ñeja Huilense 500g",
+    "stock_actual": 0,
+    "umbral_minimo": 5
+  },
+  {
+    "nombre": "Aceite Girasol 1L",
+    "stock_actual": 15,
+    "umbral_minimo": 8
+  },
+  {
+    "nombre": "Lentejas",
+    "stock_actual": 5,
+    "umbral_minimo": 2
+  }
+]
