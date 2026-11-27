@@ -1,8 +1,8 @@
 [
   {
     "nombre": "Arroz Diana 1kg",
-    "stock_actual": 4,
-    "umbral_minimo": 10
+    "stock_actual": 20,
+    "umbral_minimo": 13
   },
   {
     "nombre": "Panela Ñeja Huilense 500g",
@@ -16,7 +16,7 @@
   },
   {
     "nombre": "Lentejas",
-    "stock_actual": 5,
-    "umbral_minimo": 2
+    "stock_actual": 6,
+    "umbral_minimo": 3
   }
 ]
