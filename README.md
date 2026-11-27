@@ -81,7 +81,6 @@ minimarket-jowel/
 ├── informe_final.pdf        # Informe final del proyecto integrador (PDF)
 ├── inventario.py            # Lógica de negocio: bajo stock, descuentos y códigos de barras
 ├── main.py                  # Interfaz interactiva en consola
-├── presentacion.html        # Presentación ejecutiva del proyecto
 ├── pyproject.toml           # Configuración de reglas de estilo y seguridad (ruff)
 ├── README.md                # Documentación general del proyecto
 ├── registro_pruebas.md      # Diseño de casos, tabla de decisión y mutaciones
